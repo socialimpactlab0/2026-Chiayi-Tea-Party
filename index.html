@@ -2400,7 +2400,7 @@ details{margin:12px 0;padding:15px 20px}summary{font-weight:bold;cursor:pointer}
 <h1>同一隻手，拿不同的東西，<br><span>力氣會不一樣嗎？</span></h1>
 <p>《BK測試．身體會告訴你什麼最好》共同作者 <b>蔡安和博士候選人</b> 親臨嘉義，帶您認識肌肉抗力測試，現場一起試試看。</p>
 <div class="when">13:30 開放入場　14:00–16:30</div>
-<div class="actions"><a href="#reg">查看報名資訊</a><a href="#schedule">了解活動內容</a></div></div></div>
+<div class="actions"><a data-register href="https://script.google.com/macros/s/AKfycbwb2oGO3XwfSQ7NbA9mTlL22ZzS1LP1TPBre9mAB9pOUw25l-vhLUz1lLIgXdHGlQXW/exec?utm_source=github#formbox">立即免費報名</a><a href="#schedule">了解活動內容</a></div></div></div>
 <div class="band" id="schedule"><div class="wrap ask"><h2>如果身體會說話，您最想問它什麼？</h2>
 <p><b>飲食</b>吃完一頓飯，您會留意自己是精神飽滿，還是想打個盹嗎？</p>
 <p><b>環境</b>走進一個安靜的空間，您會不自覺地放鬆肩膀嗎？</p>
@@ -2413,4 +2413,13 @@ details{margin:12px 0;padding:15px 20px}summary{font-weight:bold;cursor:pointer}
 <details><summary>第一次聽到 BK 測試，也能參加嗎？</summary><p>可以。講師會從基本方法開始介紹，再帶大家體驗。</p></details>
 <details><summary>想帶親友一起來，怎麼報名？</summary><p>填一位聯絡人的資料，參加人數請包含自己。例如和一位朋友同行，請填 2 人。</p></details>
 <details><summary>測試能判斷食物是否安全嗎？</summary><p>活動以觀察個人感受為主，請勿用測試結果判斷食物安全或作為醫療診斷依據。</p></details></div>
-<div class="band" id="reg"><div class="wrap"><div class="grid"><div><b>神韻二十周年系列專題講座</b><h2>嘉義市長青園</h2>2026 年 12 月 19 日（六）<br>13:30 開放入場｜14:00–16:30<br>600嘉義市東區短竹里公義路1號<br><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=600嘉義市東區短竹里公義路1號">開啟 Google 地圖導航 ↗</a><p>主辦單位｜台灣法輪大法學會</p></div><div class="box" id="formbox"><h2>免費入場</h2>線上報名連結準備中，請稍後再回來查看。</div></div></div></div></main></html>
+<div class="band" id="reg"><div class="wrap"><div class="grid"><div><b>神韻二十周年系列專題講座</b><h2>嘉義市長青園</h2>2026 年 12 月 19 日（六）<br>13:30 開放入場｜14:00–16:30<br>600嘉義市東區短竹里公義路1號<br><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=600嘉義市東區短竹里公義路1號">開啟 Google 地圖導航 ↗</a><p>主辦單位｜台灣法輪大法學會</p></div><div class="box" id="formbox"><h2>免費入場</h2><p>進入講座頁後，點選「立即免費報名」即可填寫資料。同行親友可一起報名。</p><div class="actions"><a data-register href="https://script.google.com/macros/s/AKfycbwb2oGO3XwfSQ7NbA9mTlL22ZzS1LP1TPBre9mAB9pOUw25l-vhLUz1lLIgXdHGlQXW/exec?utm_source=github#formbox">立即免費報名</a></div></div></div></div></div></main><footer><strong>12/19（六）嘉義場</strong><a data-register href="https://script.google.com/macros/s/AKfycbwb2oGO3XwfSQ7NbA9mTlL22ZzS1LP1TPBre9mAB9pOUw25l-vhLUz1lLIgXdHGlQXW/exec?utm_source=github#formbox">立即免費報名</a></footer><script>
+const params=new URLSearchParams(location.search);
+for(const a of document.querySelectorAll('[data-register]')){
+ const u=new URL(a.href);
+ for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(params.get(k))u.searchParams.set(k,params.get(k).slice(0,60));
+ a.href=u.href;
+}
+const bar=document.querySelector('footer');
+new IntersectionObserver(([e])=>bar.hidden=e.isIntersecting).observe(document.getElementById('formbox'));
+</script></html>
